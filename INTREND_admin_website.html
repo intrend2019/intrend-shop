@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shop everyday western wear, jeans, tops and co-ord sets at INTREND. Order directly on WhatsApp.">
+<title>INTREND | Your Style, Your Trend</title>
+<style>
+:root{--ink:#20201e;--muted:#77746e;--paper:#f7f5f0;--white:#fff;--line:#e8e4dc;--accent:#a66e52}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.logo{font-size:27px;font-weight:800;letter-spacing:4px}.tag{font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:25px}nav a{color:var(--ink);text-decoration:none;font-size:13px}button{cursor:pointer;border:0;font:inherit}
+.header-actions{display:flex;gap:10px;align-items:center}.outline{background:#fff;border:1px solid var(--ink);padding:10px 15px;font-size:12px}
+.cart-count{background:var(--ink);color:#fff;border-radius:50%;padding:2px 6px;font-size:10px;margin-left:4px}
+.hero{margin:22px auto 60px;width:88%;min-height:440px;background:linear-gradient(90deg,rgba(20,18,16,.62),rgba(20,18,16,.08)),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1800&q=85') center 38%/cover;display:flex;align-items:center;color:#fff}
+.hero-copy{padding:8%}.eyebrow{font-size:11px;letter-spacing:3px}.hero h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,76px);font-weight:400;line-height:1.02;margin:18px 0}.hero p{max-width:360px;line-height:1.7;font-size:14px;color:#f0ece7}.dark-btn{background:var(--ink);color:#fff;padding:14px 23px;font-size:11px;letter-spacing:1.5px;margin-top:12px}
+.section{width:88%;margin:0 auto 70px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section h2{font-family:Georgia,serif;font-weight:400;font-size:36px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{padding:9px 14px;border:1px solid var(--line);background:#fff;font-size:11px}.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{background:#fff}.product img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#eee}.product-info{padding:14px}.product-name{font-size:13px;margin-bottom:7px}.price{font-size:13px;font-weight:bold}.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:13px}.small-btn{background:var(--ink);color:#fff;padding:9px 12px;font-size:10px;letter-spacing:.5px}.category-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.category{height:240px;position:relative;overflow:hidden;background:#ddd}.category img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.category:hover img{transform:scale(1.04)}.category span{position:absolute;bottom:17px;left:17px;color:#fff;font-family:Georgia,serif;font-size:25px;text-shadow:0 1px 8px #333}
+footer{background:#22211f;color:#fff;padding:45px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-logo{font-size:24px;letter-spacing:4px;font-weight:bold}.footer-note{font-size:12px;color:#c8c4bd;line-height:1.8}
+.modal-bg{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:center;align-items:center;padding:15px}.modal-bg.show{display:flex}.modal{background:#fff;width:min(480px,100%);max-height:90vh;overflow:auto;padding:25px}.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:0}.close{background:none;font-size:25px}.field{margin:17px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:8px}.field select,.field input{width:100%;padding:12px;border:1px solid var(--line);background:#fff}.qty{display:flex;gap:10px;align-items:center}.qty button{padding:7px 12px;background:#eee}.cart-line{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0;font-size:13px}.full{width:100%;padding:14px;background:#222;color:#fff;margin-top:14px;font-size:12px;letter-spacing:1px}.empty{color:var(--muted);font-size:13px;padding:22px 0}
+@media(max-width:800px){nav{display:none}.products{grid-template-columns:repeat(2,1fr)}.hero{min-height:380px;width:92%}.section{width:92%}.category-strip{grid-template-columns:1fr}.category{height:200px}.section h2{font-size:30px}}
+@media(max-width:420px){header{padding:0 4%;height:66px}.logo{font-size:22px}.header-actions .outline{padding:8px}.hero{margin-top:12px}.products{gap:10px}.product-info{padding:10px}.product-name{font-size:12px}}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.admin-link{background:transparent;color:#c8c4bd;border:1px solid #777;padding:8px 12px;font-size:11px}
+.admin-panel{display:none;margin:0 auto 50px;width:88%;background:#fff;border:1px solid var(--line);padding:22px}
+.admin-panel.show{display:block}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-panel input,.admin-panel select,.admin-panel textarea{width:100%;padding:11px;border:1px solid var(--line);background:#fff;font:inherit}
+.admin-panel label{display:block;font-size:11px;color:var(--muted);margin:10px 0 6px}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.admin-actions button{padding:10px 14px;background:#222;color:#fff;font-size:11px}
+.admin-actions .secondary{background:#eee;color:#222}
+.admin-status{font-size:12px;margin:10px 0;color:#665}
+.admin-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.admin-product{border:1px solid var(--line);padding:10px;min-width:0}
+.admin-product img{width:100%;height:130px;object-fit:cover;background:#eee}
+.admin-product button{margin:6px 5px 0 0;padding:7px 9px;background:#eee;font-size:11px}
+.admin-product button.delete{background:#f7e7e4;color:#8d3024}
+.admin-note{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:800px){.admin-panel{width:92%}.admin-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-grid{grid-template-columns:1fr}.admin-products{grid-template-columns:1fr 1fr}.admin-panel{padding:14px}}
+</style>
+
+</head>
+<body>
+<header>
+ <div><div class="logo">INTREND</div><div class="tag">YOUR STYLE, YOUR TREND</div></div>
+ <nav><a href="#home">HOME</a><a href="#shop">SHOP</a><a href="#categories">CATEGORIES</a></nav>
+ <div class="header-actions"><button class="outline" onclick="openCart()">BAG <span class="cart-count" id="cartCount">0</span></button></div>
+</header>
+<main id="home">
+ <section class="hero"><div class="hero-copy"><div class="eyebrow">THE NEW EVERYDAY EDIT</div><h1>Style that<br>speaks.</h1><p>Discover effortless western wear, elevated essentials and coordinated looks made for your everyday moments.</p><button class="dark-btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button></div></section>
+ <section class="section" id="categories"><div class="section-head"><div><h2>Shop by category</h2><div class="sub">Find the look that feels like you.</div></div></div>
+ <div class="category-strip">
+  <div class="category"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Western wear"><span>Western Wear</span></div>
+  <div class="category"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80" alt="Jeans and tops"><span>Jeans &amp; Tops</span></div>
+  <div class="category"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80" alt="Co-ord sets" onerror="this.src='https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80'"><span>Co-ord Sets</span></div>
+ </div></section>
+ <section class="section" id="shop"><div class="section-head"><div><h2>Featured pieces</h2><div class="sub">Explore the latest collection</div></div></div>
+ <div class="filters" id="filters">
+  <button class="filter active" onclick="setFilter('All',this)">ALL</button><button class="filter" onclick="setFilter('Western Wear',this)">WESTERN WEAR</button><button class="filter" onclick="setFilter('Jeans & Tops',this)">JEANS &amp; TOPS</button><button class="filter" onclick="setFilter('Co-ord Sets',this)">CO-ORD SETS</button>
+ </div><div class="products" id="products"></div></section>
+</main>
+<footer><div><div class="footer-logo">INTREND</div><div class="footer-note">YOUR STYLE, YOUR TREND<br>Minimal style. Everyday confidence.</div></div><div class="footer-note">ORDERS &amp; ENQUIRIES<br>WhatsApp: +91 7777062266<br><br>© 2026 INTREND. All rights reserved.<br><br><button class="admin-link" onclick="toggleAdmin()">ADMIN LOGIN</button></div></footer>
+
+<section class="admin-panel" id="adminPanel">
+ <div class="modal-top"><h2 style="font-family:Georgia,serif;font-weight:400;margin:0">INTREND Admin</h2><button class="close" onclick="toggleAdmin()">×</button></div>
+ <div id="adminLogin">
+  <p class="sub">Sign in with the admin email and password created in Supabase Authentication.</p>
+  <div class="admin-grid">
+   <div><label>ADMIN EMAIL</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Your admin email"></div>
+   <div><label>PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Your password"></div>
+  </div>
+  <div class="admin-actions"><button onclick="adminSignIn()">LOGIN</button></div>
+ </div>
+ <div id="adminDashboard" style="display:none">
+  <p class="sub">Add or update products. Product photos are uploaded to the Supabase product-images bucket.</p>
+  <div class="admin-grid">
+   <div><label>PRODUCT NAME</label><input id="adminName" placeholder="Product name"></div>
+   <div><label>PRICE (₹)</label><input id="adminPrice" type="number" min="0" step="0.01" placeholder="1299"></div>
+   <div><label>CATEGORY</label><select id="adminCategory"><option>Western Wear</option><option>Jeans & Tops</option><option>Co-ord Sets</option></select></div>
+   <div><label>SIZES (comma separated)</label><input id="adminSizes" value="XS,S,M,L,XL,XXL"></div>
+   <div><label>PRODUCT PHOTO</label><input id="adminImage" type="file" accept="image/*"></div>
+   <div><label>OR IMAGE URL (optional)</label><input id="adminImageUrl" type="url" placeholder="https://..."></div>
+  </div>
+  <label>DESCRIPTION (optional)</label><textarea id="adminDescription" rows="2" placeholder="Product details"></textarea>
+  <div class="admin-actions"><button onclick="saveAdminProduct()">SAVE PRODUCT</button><button class="secondary" onclick="resetAdminForm()">CLEAR FORM</button><button class="secondary" onclick="adminSignOut()">LOG OUT</button></div>
+  <div class="admin-status" id="adminStatus"></div>
+  <h3 style="font-family:Georgia,serif;font-weight:400">Your products</h3>
+  <div class="admin-products" id="adminProducts"></div>
+ </div>
+ <p class="admin-note">Admin access is protected by Supabase Authentication and the database policies. Never place a Supabase service_role key in this website.</p>
+</section>
+
+<div class="modal-bg" id="productModal"><div class="modal"><div class="modal-top"><h3 id="modalName">Product</h3><button class="close" onclick="closeModal()">×</button></div><div class="sub" id="modalPrice"></div><div class="field"><label>SELECT SIZE</label><select id="size"><option value="">Choose your size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div><div class="field"><label>QUANTITY</label><div class="qty"><button onclick="changeQty(-1)">−</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div></div><button class="full" onclick="addToCart()">ADD TO BAG</button></div></div>
+<div class="modal-bg" id="cartModal"><div class="modal"><div class="modal-top"><h3>Your shopping bag</h3><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="cart-line"><b>Subtotal</b><b id="subtotal">₹0</b></div><button class="full" onclick="checkout()">ORDER ON WHATSAPP</button><div class="sub">Your order request will open in WhatsApp for confirmation.</div></div></div>
+<script>
+/*
+  INTREND Supabase setup:
+  1) Replace SUPABASE_URL and SUPABASE_ANON_KEY with the Project URL and anon/public key
+     from Supabase > Project Settings > API.
+  2) Never use the service_role key in this public website.
+*/
+const SUPABASE_URL = 'PASTE_YOUR_SUPABASE_PROJECT_URL_HERE';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SUPABASE_ANON_KEY_HERE';
+const supabaseReady = window.supabase && SUPABASE_URL.startsWith('https://') &&
+  !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const db = supabaseReady ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const demoProducts = [
+{id:1,name:'Everyday White Shirt',category:'Western Wear',price:1299,img:'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80'},
+{id:2,name:'Classic Blue Denim',category:'Jeans & Tops',price:1699,img:'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80'},
+{id:3,name:'Soft Neutral Co-ord',category:'Co-ord Sets',price:2199,img:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80'},
+{id:4,name:'Everyday Black Top',category:'Jeans & Tops',price:999,img:'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80'},
+{id:5,name:'Printed Day Dress',category:'Western Wear',price:1899,img:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80'},
+{id:6,name:'Modern Beige Co-ord',category:'Co-ord Sets',price:2499,img:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80'},
+{id:7,name:'Relaxed Denim Jeans',category:'Jeans & Tops',price:1799,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80'},
+{id:8,name:'Minimal Summer Top',category:'Western Wear',price:899,img:'https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=700&q=80'}
+];
+let products=[...demoProducts], filter='All',selected=null,quantity=1,cart=[],editingProductId=null;
+try { cart = JSON.parse(localStorage.getItem('intrend_cart') || '[]'); } catch(e) { cart = []; }
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+function render(){
+ const list=filter==='All'?products:products.filter(p=>p.category===filter);
+ document.getElementById('products').innerHTML=list.map(p=>`<article class="product"><img src="${escapeHtml(p.img||'')}" alt="${escapeHtml(p.name)}" loading="lazy"><div class="product-info"><div class="product-name">${escapeHtml(p.name)}</div><div class="price">${money(p.price)}</div><div class="product-bottom"><span class="sub">${escapeHtml(p.category)}</span><button class="small-btn" onclick="selectProduct(${Number(p.id)})">VIEW</button></div></div></article>`).join('') || '<div class="empty">No products in this category yet.</div>';
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setFilter(f,b){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
+function selectProduct(id){selected=products.find(p=>String(p.id)===String(id));if(!selected)return;quantity=1;document.getElementById('modalName').textContent=selected.name;document.getElementById('modalPrice').textContent=money(selected.price);document.getElementById('qty').textContent=quantity;document.getElementById('size').innerHTML='<option value="">Choose your size</option>'+((selected.sizes||['XS','S','M','L','XL','XXL']).map(s=>`<option>${escapeHtml(s)}</option>`).join(''));document.getElementById('productModal').classList.add('show')}
+function closeModal(){document.getElementById('productModal').classList.remove('show')}
+function changeQty(n){quantity=Math.max(1,quantity+n);document.getElementById('qty').textContent=quantity}
+function addToCart(){const size=document.getElementById('size').value;if(!size){alert('Please select a size.');return}const found=cart.find(x=>String(x.id)===String(selected.id)&&x.size===size);if(found)found.qty+=quantity;else cart.push({...selected,size,qty:quantity});updateCart();closeModal();openCart()}
+function updateCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);try{localStorage.setItem('intrend_cart',JSON.stringify(cart))}catch(e){}}
+function openCart(){document.getElementById('cartItems').innerHTML=cart.length?cart.map((x,i)=>`<div class="cart-line"><span>${escapeHtml(x.name)}<br><small>${escapeHtml(x.size)} · Qty ${x.qty}</small></span><span>${money(x.price*x.qty)} <button onclick="removeItem(${i})">×</button></span></div>`).join(''):'<div class="empty">Your bag is currently empty.</div>';document.getElementById('subtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));document.getElementById('cartModal').classList.add('show')}
+function closeCart(){document.getElementById('cartModal').classList.remove('show')}
+function removeItem(i){cart.splice(i,1);updateCart();openCart()}
+function checkout(){
+ if(!cart.length){alert('Your bag is empty. Please add a product first.');return}
+ const lines=cart.map(x=>`${x.name} | Size: ${x.size} | Qty: ${x.qty} | ${money(x.price*x.qty)}\nProduct photo: ${x.img||'Not available'}`);
+ const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+ const msg=`Hello INTREND! I would like to place an order:\n\nORDER DETAILS\n${lines.join('\n\n')}\n\nSubtotal: ${money(total)}\n\nPlease contact me to confirm the order and delivery details.`;
+ window.open('https://wa.me/917777062266?text='+encodeURIComponent(msg),'_blank');
+}
+function toggleAdmin(){const p=document.getElementById('adminPanel');p.classList.toggle('show');if(p.classList.contains('show')){p.scrollIntoView({behavior:'smooth',block:'start'});if(!db)statusText('Add your Supabase Project URL and anon/public key in the setup section of this file before using Admin Login.');else checkAdminSession();}}
+function statusText(t){const el=document.getElementById('adminStatus');if(el)el.textContent=t;}
+async function checkAdminSession(){if(!db)return;const {data:{session}}=await db.auth.getSession();if(session){showAdminDashboard();await loadAdminProducts()}else{document.getElementById('adminLogin').style.display='block';document.getElementById('adminDashboard').style.display='none';}}
+async function adminSignIn(){
+ if(!db){statusText('Supabase is not configured yet. Add the Project URL and anon/public key in this HTML file.');return}
+ const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;
+ if(!email||!password){statusText('Enter your admin email and password.');return}
+ statusText('Signing in...');
+ const {error}=await db.auth.signInWithPassword({email,password});
+ if(error){statusText(error.message);return}
+ showAdminDashboard();await loadAdminProducts();statusText('Logged in. You can manage products now.');
+}
+function showAdminDashboard(){document.getElementById('adminLogin').style.display='none';document.getElementById('adminDashboard').style.display='block';}
+async function adminSignOut(){if(db)await db.auth.signOut();document.getElementById('adminLogin').style.display='block';document.getElementById('adminDashboard').style.display='none';statusText('Logged out.');}
+function resetAdminForm(){editingProductId=null;['adminName','adminPrice','adminImageUrl','adminDescription'].forEach(id=>document.getElementById(id).value='');document.getElementById('adminSizes').value='XS,S,M,L,XL,XXL';document.getElementById('adminImage').value='';document.getElementById('adminCategory').value='Western Wear';statusText('Form cleared.')}
+async function loadAdminProducts(){
+ if(!db)return;statusText('Loading products...');
+ const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+ if(error){statusText('Could not load products: '+error.message);return}
+ products=(data||[]).map(p=>({...p,img:p.image_url||'',sizes:p.sizes||['XS','S','M','L','XL','XXL']}));
+ render();renderAdminProducts();statusText(`${products.length} product(s) loaded.`);
+}
+function renderAdminProducts(){document.getElementById('adminProducts').innerHTML=products.map(p=>`<div class="admin-product"><img src="${escapeHtml(p.img||'')}" alt=""><b>${escapeHtml(p.name)}</b><div>${money(p.price)}</div><div class="admin-note">${escapeHtml(p.category)}</div><button onclick="editAdminProduct(${Number(p.id)})">EDIT</button><button class="delete" onclick="deleteAdminProduct(${Number(p.id)})">DELETE</button></div>`).join('')||'<p class="admin-note">No products yet. Add your first product above.</p>';}
+function editAdminProduct(id){const p=products.find(x=>String(x.id)===String(id));if(!p)return;editingProductId=p.id;document.getElementById('adminName').value=p.name;document.getElementById('adminPrice').value=p.price;document.getElementById('adminCategory').value=p.category;document.getElementById('adminSizes').value=(p.sizes||[]).join(',');document.getElementById('adminDescription').value=p.description||'';document.getElementById('adminImageUrl').value=p.image_url||p.img||'';statusText('Editing product. Choose a new photo only if you want to replace the current one.');}
+async function saveAdminProduct(){
+ if(!db){statusText('Supabase is not configured.');return}
+ const name=document.getElementById('adminName').value.trim(),price=Number(document.getElementById('adminPrice').value),category=document.getElementById('adminCategory').value;
+ if(!name||!Number.isFinite(price)||price<0){statusText('Enter a product name and valid price.');return}
+ statusText('Saving product...');
+ let imageUrl=document.getElementById('adminImageUrl').value.trim();
+ const file=document.getElementById('adminImage').files[0];
+ if(file){
+  if(!file.type.startsWith('image/')){statusText('Please choose an image file.');return}
+  const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+  const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+  const {error:uploadError}=await db.storage.from('product-images').upload(path,file,{upsert:false,contentType:file.type});
+  if(uploadError){statusText('Photo upload failed: '+uploadError.message);return}
+  const {data}=db.storage.from('product-images').getPublicUrl(path);imageUrl=data.publicUrl;
+ }
+ if(!imageUrl&&editingProductId){const old=products.find(p=>String(p.id)===String(editingProductId));imageUrl=old?.image_url||old?.img||'';}
+ if(!imageUrl){statusText('Upload a product photo or enter an image URL.');return}
+ const payload={name,price,category,image_url:imageUrl,sizes:document.getElementById('adminSizes').value.split(',').map(s=>s.trim()).filter(Boolean),description:document.getElementById('adminDescription').value.trim(),active:true};
+ let result;
+ if(editingProductId)result=await db.from('products').update(payload).eq('id',editingProductId);
+ else result=await db.from('products').insert(payload);
+ if(result.error){statusText('Could not save product: '+result.error.message);return}
+ resetAdminForm();await loadAdminProducts();statusText('Product saved successfully.');
+}
+async function deleteAdminProduct(id){if(!confirm('Delete this product?'))return;const {error}=await db.from('products').delete().eq('id',id);if(error){statusText('Delete failed: '+error.message);return}await loadAdminProducts();statusText('Product deleted.')}
+updateCart();render();
+if(db){loadPublicProducts();}
+async function loadPublicProducts(){
+ const {data,error}=await db.from('products').select('*').eq('active',true).order('created_at',{ascending:false});
+ if(!error&&data&&data.length){products=data.map(p=>({...p,img:p.image_url||'',sizes:p.sizes||['XS','S','M','L','XL','XXL']}));render();}
+}
+['productModal','cartModal'].forEach(id=>{const el=document.getElementById(id);el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('show')})});
+</script>
+</body></html>
