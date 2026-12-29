@@ -131,7 +131,6 @@ function render(){
 }
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setFilter(f,b){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
-
 function selectProduct(id) {
   selected = products.find(p => String(p.id) === String(id));
   if (!selected) return;
