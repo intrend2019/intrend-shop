@@ -131,7 +131,30 @@ function render(){
 }
 function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setFilter(f,b){filter=f;document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');render()}
-function selectProduct(id){selected=products.find(p=>String(p.id)===String(id));if(!selected)return;quantity=1;document.getElementById('modalName').textContent=selected.name;document.getElementById('modalPrice').textContent=money(selected.price);document.getElementById('qty').textContent=quantity;document.getElementById('size').innerHTML='<option value="">Choose your size</option>'+((selected.sizes||['XS','S','M','L','XL','XXL']).map(s=>`<option>${escapeHtml(s)}</option>`).join(''));document.getElementById('productModal').classList.add('show')}
+
+function selectProduct(id) {
+  selected = products.find(p => String(p.id) === String(id));
+  if (!selected) return;
+
+  quantity = 1;
+
+  document.getElementById('modalName').textContent = selected.name;
+  document.getElementById('modalPrice').textContent = money(selected.price);
+  document.getElementById('qty').textContent = quantity;
+
+  const sizeBox = document.getElementById('size');
+
+  const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+
+  sizeBox.innerHTML =
+    '<option value="">Choose your size</option>' +
+    sizes.map(s => `<option value="${s}">${s}</option>`).join('');
+
+  sizeBox.value = '';
+
+  document.getElementById('productModal').classList.add('show');
+}
+
 function closeModal(){document.getElementById('productModal').classList.remove('show')}
 function changeQty(n){quantity=Math.max(1,quantity+n);document.getElementById('qty').textContent=quantity}
 function addToCart(){const size=document.getElementById('size').value;if(!size){alert('Please select a size.');return}const found=cart.find(x=>String(x.id)===String(selected.id)&&x.size===size);if(found)found.qty+=quantity;else cart.push({...selected,size,qty:quantity});updateCart();closeModal();openCart()}
